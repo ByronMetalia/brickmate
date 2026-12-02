@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRICKMATE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Amatic+SC:wght@700&family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Black+Ops+One&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comfortaa:wght@700&family=Comic+Neue:wght@700&family=Courgette&family=Creepster&family=Dancing+Script:wght@700&family=DM+Serif+Display&family=Fredoka:wght@600;700&family=Gloria+Hallelujah&family=Great+Vibes&family=Indie+Flower&family=Josefin+Sans:wght@700&family=Kaushan+Script&family=Lilita+One&family=Lobster&family=Lora:ital,wght@0,700;1,700&family=Luckiest+Guy&family=Merriweather:ital,wght@0,700;1,700&family=Monoton&family=Montserrat:ital,wght@0,400;0,700;0,900;1,700&family=Nunito:wght@800&family=Orbitron:wght@700;900&family=Oswald:wght@700&family=Pacifico&family=Patrick+Hand&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:ital,wght@0,400;0,700;1,700&family=Press+Start+2P&family=Quicksand:wght@700&family=Raleway:wght@800&family=Righteous&family=Roboto+Mono:wght@700&family=Rubik+Bubbles&family=Rubik+Mono+One&family=Russo+One&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&family=Source+Sans+3:ital,wght@0,400;0,700;1,700&family=Space+Grotesk:wght@700&family=Titan+One&family=Ubuntu:wght@700&family=Allura&family=Architects+Daughter&family=Barlow+Condensed:wght@400;700&family=Bitter:wght@400;700&family=Bungee&family=Bungee+Shade&family=Chewy&family=Concert+One&family=Cormorant+Garamond:wght@400;700&family=DM+Sans:wght@400;700&family=Fjalla+One&family=Fugaz+One&family=Inter:wght@400;700&family=League+Spartan:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Marcellus&family=Passion+One:wght@400;700&family=Rock+Salt&family=Sigmar+One&family=Special+Elite&family=Staatliches&family=Teko:wght@400;700&family=Work+Sans:wght@400;700&family=Yellowtail&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<meta name="theme-color" content="#000000">
+</head>
+
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <h1 class="brand">🦝BRICK<span>MATE</span></h1>
+    <button type="button" class="fm-status" id="fm_status" title="Estado del proyecto"></button>
+    <div class="top-acts">
+      <button class="ibtn" id="aundo" title="Deshacer (Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+      </button>
+      <button class="ibtn" id="aredo" title="Rehacer (Ctrl+Y)" disabled>
+        <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+      </button>
+      <button class="ibtn pri" id="adownload" title="Descargar">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="stage-wrap" id="stagewrap">
+    <div class="multi-bar" id="multibar">
+      <span id="multicnt">2 seleccionados</span>
+      <button id="multidone">Listo</button>
+    </div>
+
+    <div class="view">
+      <canvas id="ac"></canvas>
+    </div>
+    <canvas id="seloverlay"></canvas>
+
+    <div class="side-layers" id="sidelayers"></div>
+    <div id="amsg"></div>
+    <div class="zoom-pill" id="zpill"><button id="zout" title="Alejar">−</button><button id="zpct" title="Restablecer zoom">100%</button><button id="zin" title="Acercar">+</button></div>
+  </div>
+
+  <div class="bottom-dock">
+    <div class="play-bar">
+      <div class="play-left" style="width:36px">
+        <button class="vbtn" id="afiles" title="Archivos" aria-label="Archivos">
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </button>
+      </div>
+      <div class="play-center">
+        <span class="t-lbl" id="atime">0:00</span>
+        <button class="pbtn" id="aplay" title="Reproducir / Pausar">
+          <svg id="playico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <span class="t-lbl" id="atot">0:05</span>
+      </div>
+      <button class="vbtn" id="tltoggle" title="Línea de tiempo por capa">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="9" x2="7" y2="9"/><line x1="2" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="22" y2="9"/><line x1="17" y1="15" x2="22" y2="15"/></svg>
+      </button>
+    </div>
+
+    <div class="mini-scrub" id="miniscrub">
+      <input type="range" id="ascrub" min="0" max="1000" value="0">
+    </div>
+
+    <div class="tl-drawer" id="tldrawer">
+      <div class="tl-top-row">
+        <span>Capas y clips</span>
+      </div>
+      <div class="tl-tools" id="tltools">
+        <button type="button" class="tl-act" id="tlhome" title="Ir al inicio (0:00)" aria-label="Ir al inicio"><svg viewBox="0 0 24 24"><path d="M5 4v16"/><path d="M19 5 9 12l10 7z"/></svg></button>
+        <button type="button" class="tl-mini" id="tlzout" title="Alejar" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <input type="range" class="tl-zoom" id="tlzoom" min="1" max="8" step="0.25" value="1" aria-label="Zoom de la línea de tiempo">
+        <button type="button" class="tl-mini" id="tlzin" title="Acercar" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span class="tl-zv" id="tlzv">1×</span>
+        <button type="button" class="tl-act" id="tlzfit" title="Ver toda la línea de tiempo" aria-label="Ajustar"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg></button>
+      </div>
+      <div class="tl-wrap" id="tlwrap">
+       <div class="tl-inner" id="tlinner">
+        <div class="tl-ruler"><div class="tl-ruler-sp"><button type="button" class="tl-mini" id="tlback" title="Retroceder 0,1 s" aria-label="Retroceder 0,1 s"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="tl-mini" id="tlfwd" title="Avanzar 0,1 s" aria-label="Avanzar 0,1 s"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div class="tl-ruler-lane" id="tlrlane"></div><div class="ph-head" id="phhead"><b id="phtime">0.0s</b></div></div>
+        <div class="tl-scenes" id="tlscenesrow"><div class="tl-sc-sp"><button type="button" class="tl-sc-add" id="tlnewscene" title="Nueva escena" aria-label="Nueva escena"><b>+</b><span>Escena</span></button></div><div class="tl-sc-lane" id="tlscenes"></div></div>
+        <div class="tl-tracks" id="atl"></div>
+        <div class="tl-ov"><div id="tldim"></div><div class="ph" id="ph" style="left:0%"><div class="ph-line"></div></div></div>
+       </div>
+      </div>
+      <div class="tl-add-row">
+        <button class="tl-add-btn" id="tladd" title="Agregar imagen">+</button>
+        <span style="font-size:11px;color:#6b7280;font-weight:600">Arrastra los extremos de un clip para recortarlo y mueve el indicador para dividir</span>
+      </div>
+      <div class="tl-legend"><span><i style="background:#38bdf8aa"></i>Entrada</span><span><i style="background:repeating-linear-gradient(90deg,#a855f7 0 3px,transparent 3px 5px)"></i>Bucle</span><span><i style="background:#f472b6aa"></i>Salida</span></div>
+    </div>
+
+    <footer id="foot">
+      <button id="fclose" title="Deseleccionar capa">✕</button>
+      <div class="fscroll" id="fscroll"></div>
+    </footer>
+  </div>
+</div>
+
+<div class="eyedrop-loupe" id="eyeloupe">
+  <div class="eyedrop-loupe-ring" id="eyeloupering"></div>
+  <div class="eyedrop-loupe-dot"></div>
+</div>
+
+<div id="ctx">
+  <div class="ctxpill" id="ctxpill"></div>
+  <div class="ctxmenu" id="ctxmenu">
+    <button data-c="rep" id="m_rep"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M16 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-3"/><path d="m6 13 3-3 4 4"/></svg><span>Reemplazar</span></button>
+    <button data-c="group" id="m_group"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg><span>Agrupar</span></button>
+    <button data-c="ungroup" id="m_ungroup"><svg viewBox="0 0 24 24"><path d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4"/><circle cx="12" cy="12" r="3"/></svg><span>Desagrupar</span></button>
+    <button data-c="enter_group" id="m_enter_group"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Entrar al grupo</span></button>
+    <button data-c="copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar</button>
+    <button data-c="paste" id="m_paste"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>Pegar</button>
+    <button data-c="dup"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/><path d="M14 11v6M11 14h6"/></svg>Duplicar</button>
+    <button data-c="multi" id="m_multi"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="m14 17 2 2 4-4"/></svg><span>Seleccionar varios</span></button>
+    <button data-c="del" class="danger"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/></svg>Eliminar</button>
+    <hr>
+    <button data-c="front" id="m_front"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/></svg>Poner delante</button>
+    <button data-c="back" id="m_back"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M20 8h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-1"/></svg>Enviar atrás</button>
+    <hr>
+    <button data-c="lock" id="m_lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Bloquear</span></button>
+  </div>
+</div>
+
+<div id="sheet">
+  <div class="sh-grip"></div>
+  <div class="sh-head">
+    <button class="sh-ico-btn hid" id="shback" title="Volver">‹</button>
+    <h3 id="shtitle">Opciones</h3>
+    <div class="sh-head-right">
+      <button class="sh-ico-btn" id="sheyedrop" style="display:none" title="Cuentagotas">
+        <svg viewBox="0 0 24 24"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+      </button>
+      <button class="sh-ico-btn" id="shclose" title="Listo">✓</button>
+    </div>
+  </div>
+
+  <div class="pane" data-p="size">
+    <div class="chips" style="margin-bottom:6px">
+      <button class="chip" data-sz="480x480">1:1 Cuadrado<br><small>480×480</small></button>
+      <button class="chip" data-sz="640x360">16:9 Horizontal<br><small>640×360</small></button>
+      <button class="chip" data-sz="360x640">9:16 Vertical<br><small>360×640</small></button>
+    </div>
+    <div class="sz-custom-grid">
+      <div class="sz-field"><span>Ancho</span><input type="number" id="sz_w" min="1" step="any" value="1080"></div>
+      <div class="sz-field"><span>Alto</span><input type="number" id="sz_h" min="1" step="any" value="1080"></div>
+      <div class="sz-field"><span>Unidad</span><select id="sz_unit" class="unit-sel"><option value="dpi" selected>px</option><option value="mm">mm</option><option value="cm">cm</option></select></div>
+    </div>
+  </div>
+
+  <div class="pane" data-p="canvasbg">
+    <div class="row"><label>Tipo</label>
+      <div class="chips"><button class="chip on" id="abT">Transparente</button><button class="chip" id="abC">Color sólido</button></div>
+    </div>
+    <div class="row" id="abcolorrow" style="display:none"><label>Color</label>
+      <input type="color" id="abcol" value="#ffffff">
+      <input type="text" class="hex" id="abhex" value="#FFFFFF" maxlength="7">
+    </div>
+  </div>
+
+  <div class="pane" data-p="capas"><div id="alist"></div></div>
+
+  <div class="pane" data-p="bg">
+    <button class="ai-btn" id="layer_ai">✨ Quitar fondo con IA</button>
+    <div class="bar" id="lbar"><div class="tk"><div class="fl" id="lfl"></div></div>
+      <div class="tx"><span id="lbl">Conectando...</span><span id="lpc"></span></div></div>
+    <div class="row"><label>Color a quitar</label><input type="color" id="abgcol" value="#ffffff"><input type="text" class="hex" id="abghex" value="#FFFFFF" maxlength="7"></div>
+    <div class="hint">Tip: toca la imagen en el lienzo para tomar el color directo.</div>
+    <div class="row"><label>Tolerancia</label><input type="range" id="abgtol" min="0" max="100" value="20"><div class="valbox" id="abgtolv">20</div></div>
+    <div class="row"><label>Suavizado</label><input type="range" id="abgsoft" min="0" max="40" value="0"><div class="valbox" id="abgsoftv">0</div></div>
+    <div class="btns" style="margin-top:6px"><button class="btn sec" id="abgrest">Restaurar original</button><button class="btn pri" id="abgapply">Aplicar color</button></div>
+  </div>
+
+  <div class="pane" data-p="round">
+    <div class="row"><label>Redondeo</label><input type="range" id="around" min="0" max="100" value="0"><div class="valbox" id="aroundv">0%</div></div>
+  </div>
+
+  <div class="pane" data-p="opacity">
+    <div class="row"><label>Opacidad</label><input type="range" id="aopac" min="0" max="100" value="100"><div class="valbox" id="aopacv">100%</div></div>
+  </div>
+
+  <div class="pane" data-p="tldur">
+    <div class="row"><label>Duración</label><button type="button" class="tl-mini" id="tldur_m" aria-label="Menos 0,1 s" style="width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input type="range" id="tldur_rng" min="0.2" max="5" step="0.1" value="1"><button type="button" class="tl-mini" id="tldur_p" aria-label="Más 0,1 s" style="width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="valbox" id="tldur_v">1.0s</div></div>
+    <div id="tldur_info" style="font-size:11px;font-weight:700;color:#6b7280;margin-top:6px"></div>
+  </div>
+
+  <div class="pane" data-p="scdur">
+    <div class="row"><label>Duración</label><input type="range" id="adur" min="1" max="12" step="0.5" value="5"><div class="valbox" id="adurv">5.0s</div></div>
+  </div>
+
+  <div class="pane" data-p="anim"><div id="aprops"></div></div>
+
+  <div class="pane" data-p="pos">
+    <div id="pos_ctrl"></div>
+    <div class="pos-tabs" id="postabs">
+      <button class="ptab" data-pm="rot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>Rotar</button>
+      <button class="ptab on" data-pm="sc"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="14 7 17 7 17 10"/><polyline points="10 17 7 17 7 14"/><line x1="17" y1="7" x2="7" y2="17"/></svg></span>Escala</button>
+      <button class="ptab" data-pm="mv"><span class="ico"><svg viewBox="0 0 24 24"><polyline points="9 6 12 3 15 6"/><polyline points="9 18 12 21 15 18"/><polyline points="6 9 3 12 6 15"/><polyline points="18 9 21 12 18 15"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span>Desplazar</button>
+      <button class="ptab" data-pm="fh"><span class="ico"><svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2"/><polygon points="8 7 3 12 8 17 8 7"/><polygon points="16 7 21 12 16 17 16 7"/></svg></span>Volteo horizontal</button>
+      <button class="ptab" data-pm="fv"><span class="ico"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="2 2"/><polygon points="7 8 12 3 17 8 7 8"/><polygon points="7 16 12 21 17 16 7 16"/></svg></span>Volteo vertical</button>
+    </div>
+  </div>
+
+  <div class="pane" data-p="align">
+    <div class="align-grid" id="aligngrid">
+      <button class="al-btn" data-al="top"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="4"/><rect x="6" y="7" width="4" height="10" rx="1"/><rect x="14" y="7" width="4" height="14" rx="1"/></svg>Superior</button>
+      <button class="al-btn" data-al="left"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="4" y2="20"/><rect x="7" y="6" width="10" height="4" rx="1"/><rect x="7" y="14" width="14" height="4" rx="1"/></svg>Izquierda</button>
+      <button class="al-btn" data-al="middle"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><rect x="6" y="6" width="4" height="12" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>Medio</button>
+      <button class="al-btn" data-al="center"><svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><rect x="6" y="6" width="12" height="4" rx="1"/><rect x="4" y="14" width="16" height="4" rx="1"/></svg>Centro</button>
+      <button class="al-btn" data-al="bottom"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="7" width="4" height="10" rx="1"/><rect x="14" y="3" width="4" height="14" rx="1"/></svg>Inferior</button>
+      <button class="al-btn" data-al="right"><svg viewBox="0 0 24 24"><line x1="20" y1="4" x2="20" y2="20"/><rect x="7" y="6" width="10" height="4" rx="1"/><rect x="3" y="14" width="14" height="4" rx="1"/></svg>Derecha</button>
+      <button class="al-btn" data-al="vdist"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="4"/><line x1="4" y1="20" x2="20" y2="20"/><rect x="7" y="9" width="10" height="6" rx="1"/></svg>Vertical</button>
+      <button class="al-btn" data-al="hdist"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="4" y2="20"/><line x1="20" y1="4" x2="20" y2="20"/><rect x="9" y="7" width="6" height="10" rx="1"/></svg>Horizontal</button>
+    </div>
+  </div>
+
+  <div class="pane" data-p="shapes"><div class="shapes-grid" id="shapesgrid"></div></div>
+
+  <div class="pane" data-p="shcolor"><div id="sc_unified_box" class="ucp-shell"></div></div>
+
+  <div class="pane" data-p="shbcol"><div id="sbc_unified_box" class="ucp-shell"></div></div>
+
+  <div class="pane" data-p="shbstyle">
+    <div class="chips" id="shbstylechips">
+      <button class="chip" data-bs="none">Ninguno</button>
+      <button class="chip on" data-bs="solid">Sólido</button>
+      <button class="chip" data-bs="dashed">Discontinuo</button>
+      <button class="chip" data-bs="dotted">Punteado</button>
+    </div>
+  </div>
+
+  <div class="pane" data-p="shbwidth">
+    <div class="row"><label>Grosor</label><input type="range" id="shbwrng" min="0" max="60" value="4"><div class="valbox" id="shbwval">4</div></div>
+  </div>
+
+  <div class="pane" data-p="shefx"><div id="shefxbox"></div></div>
+
+  <div class="pane" data-p="shfxcolor"><div id="shfx_unified_box" class="ucp-shell"></div></div>
+
+  <div class="pane" data-p="imgfx"><div id="imgfxbox"></div></div>
+
+  <div class="pane" data-p="imgfxcolor"><div id="imgfx_unified_box" class="ucp-shell"></div></div>
+
+  <div class="pane" data-p="tedit">
+    <div class="row" style="margin-bottom:8px"><textarea class="txtbox" id="tinput" placeholder="Escribe tu texto aquí..."></textarea></div>
+    <div class="hint">Tip: también puedes hacer doble toque directo sobre el texto en el lienzo.</div>
+  </div>
+
+  <div class="pane" data-p="tfont"><div class="font-grid" id="tfontgrid"></div></div>
+
+  <div class="pane" data-p="tcolor"><div id="tc_unified_box" class="ucp-shell"></div></div>
+
+  <div class="pane" data-p="tsize">
+    <div class="row"><label>Tamaño</label><input type="range" id="tsizerng" min="14" max="2000" value="48"><div class="valbox" id="tsizeval">48 pt</div></div>
+  </div>
+
+  <div class="pane" data-p="tstyle">
+    <div class="chips" id="tstylechips">
+      <button class="chip" data-ts="bold"><b>B</b><br><small>Negrita</small></button>
+      <button class="chip" data-ts="italic"><i>I</i><br><small>Cursiva</small></button>
+      <button class="chip" data-ts="underline"><u>U</u><br><small>Subrayado</small></button>
+      <button class="chip" data-ts="strike"><s>S</s><br><small>Tachado</small></button>
+      <button class="chip" data-ts="upper">AA<br><small>Mayús.</small></button>
+    </div>
+  </div>
+
+  <div class="pane" data-p="talign">
+    <div class="chips" id="talignchips">
+      <button class="chip" data-ta="left">Izquierda</button>
+      <button class="chip on" data-ta="center">Centro</button>
+      <button class="chip" data-ta="right">Derecha</button>
+    </div>
+  </div>
+
+  <div class="pane" data-p="tspace">
+    <div class="row"><label>Letras</label><input type="range" id="tls" min="-4" max="30" step="0.5" value="0"><div class="valbox" id="tlsv">0</div></div>
+    <div class="row"><label>Interlineado</label><input type="range" id="tlh" min="0.7" max="2.4" step="0.05" value="1.15"><div class="valbox" id="tlhv">1.15</div></div>
+  </div>
+
+  <div class="pane" data-p="tefx"><div id="tefxbox"></div></div>
+
+  <div class="pane" data-p="tefxcolor"><div id="tefx_unified_box" class="ucp-shell"></div></div>
+
+  <div class="pane" data-p="trans">
+    <div class="hint" id="trans_info" style="margin-bottom:6px"></div>
+    <div class="chips" id="trchips"></div>
+    <div class="row" style="margin-top:8px"><label>Duración</label><input type="range" id="trdur" min="0.2" max="2" step="0.1" value="1"><div class="valbox" id="trdurv">1.0s</div></div>
+  </div>
+
+  <div class="pane" data-p="files">
+    <input type="file" id="fm_file">
+  </div>
+
+  <div class="pane" data-p="export">
+    <div class="exp-field">
+      <label class="exp-lbl" for="expfmt">Formato de archivo</label>
+      <div class="exp-select-wrap">
+        <select id="expfmt" class="exp-select">
+          <option value="png">PNG (recomendado para imágenes)</option>
+          <option value="jpg">JPG (recomendado para archivos de tamaño pequeño)</option>
+          <option value="gif">GIF (recomendado para animaciones)</option>
+          <option value="mp4" selected>MP4 (recomendado para video, audio y animaciones)</option>
+        </select>
+        <span class="exp-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+    </div>
+
+    <div id="exp_img_box" style="display:none">
+      <div class="exp-field">
+        <label class="exp-lbl">Calidad / Tamaño</label>
+        <div class="row" style="margin-bottom:4px">
+          <input type="range" id="expimgq" min="1" max="4" step="1" value="1">
+          <div class="valbox" id="expimgqv">1</div>
+        </div>
+        <div class="exp-sub" id="expimgdim">480 × 480 px</div>
+      </div>
+      <div class="exp-note">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span id="expimgwarn">Las animaciones no se reproducen al exportarlas como PNG.</span>
+      </div>
+    </div>
+
+    <div id="exp_gif_box" style="display:none">
+      <div class="exp-note">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Este formato de archivo no admite audio.</span>
+      </div>
+      <div class="exp-field">
+        <label class="exp-lbl" for="expgifq">Calidad</label>
+        <div class="exp-select-wrap">
+          <select id="expgifq" class="exp-select">
+            <option value="low">Calidad baja (pequeño)</option>
+            <option value="med" selected>Calidad media (mediano)</option>
+            <option value="high">Calidad alta (grande)</option>
+          </select>
+          <span class="exp-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="exp_mp4_box">
+      <div class="exp-field">
+        <label class="exp-lbl" for="expmp4q">Calidad / Resolución de video</label>
+        <div class="exp-select-wrap">
+          <select id="expmp4q" class="exp-select">
+            <option value="orig" selected>Personalizado (tamaño original)</option>
+            <option value="720">720p (HD)</option>
+            <option value="1080">1080p (Full HD)</option>
+            <option value="2160">4K (Ultra HD)</option>
+          </select>
+          <span class="exp-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+        <div class="exp-sub" id="expmp4dim">Ideal para compartir rápidamente con buena calidad</div>
+      </div>
+    </div>
+
+    <button class="exp-dl-btn" id="expdl">Descargar</button>
+    <div id="ast" style="text-align:center;font-size:12px;font-weight:700;color:#6d28d9;margin-top:8px"></div>
+  </div>
+</div>
+
+<input type="file" id="afile" accept="image/*">
+
+<section class="fm-screen" id="fm_screen" aria-label="Archivos">
+  <div class="fm-topbar">
+    <button type="button" class="fm-back" id="fm_close_screen" title="Volver al editor" aria-label="Volver al editor">
+      <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="fm-search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="fm_search" placeholder="Buscar archivos" autocomplete="off" aria-label="Buscar archivos">
+      <button type="button" class="fm-search-clear" id="fm_search_clear" aria-label="Limpiar búsqueda">×</button>
+    </div>
+  </div>
+
+  <div class="fm-head-area">
+    <div class="fm-title-row">
+      <h2 class="fm-page-title">Archivos</h2>
+      <div class="fm-cur-pill" title="Proyecto abierto en el lienzo">
+        <span class="fm-cur-dot" id="fm_curdot"></span>
+        <b id="fm_curname">Proyecto sin título</b>
+      </div>
+    </div>
+    <div class="fm-tabs">
+      <button type="button" class="fm-tab on" data-fmtab="all">Proyectos</button>
+      <button type="button" class="fm-tab" id="fm_save">Guardar actual</button>
+      <button type="button" class="fm-tab" id="fm_openfile">Importar <span class="fm-tab-badge">.BRICKMATE</span></button>
+    </div>
+  </div>
+
+  <div class="fm-subbar">
+    <span class="fm-sec" id="fm_sec_lbl">Mis proyectos</span>
+    <div class="fm-ctrls">
+      <button type="button" class="fm-ctrl-btn" id="fm_view_toggle" title="Cambiar vista cuadrícula / lista" aria-label="Cambiar vista">
+        <svg id="fm_view_ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      </button>
+      <button type="button" class="fm-ctrl-btn" id="fm_sort_toggle" title="Ordenar proyectos" aria-label="Ordenar proyectos">
+        <svg viewBox="0 0 24 24"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="fm-scroll">
+    <div id="fm_list"></div>
+  </div>
+
+  <nav class="fm-bottom-bar" aria-label="Navegación de archivos">
+    <button type="button" class="fm-bnav" id="fm_nav_editor">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Editor</span>
+    </button>
+    <button type="button" class="fm-fab" id="fm_new" title="Nuevo proyecto" aria-label="Nuevo proyecto">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" class="fm-bnav on" id="fm_nav_files">
+      <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Archivos</span>
+    </button>
+  </nav>
+</section>
+
+<div class="fm-detail-overlay" id="fm_detail" role="dialog" aria-modal="true" aria-labelledby="fm_detail_title">
+  <div class="fm-detail-sheet">
+    <div class="fm-detail-handle"></div>
+    <div class="fm-detail-top">
+      <button type="button" class="fm-detail-close" id="fm_detail_close" aria-label="Cerrar opciones">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fm-detail-prev-box">
+      <img id="fm_detail_img" src="" alt="">
+    </div>
+    <div class="fm-detail-title-row">
+      <h3 class="fm-detail-title" id="fm_detail_title">Proyecto</h3>
+      <button type="button" class="fm-detail-edit" id="fm_detail_rename" title="Cambiar nombre" aria-label="Cambiar nombre">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+    </div>
+    <div class="fm-detail-sub" id="fm_detail_sub"></div>
+
+    <div class="fm-detail-quicks">
+      <button type="button" class="fm-detail-quick pri" data-fda="open">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Abrir</span>
+      </button>
+      <button type="button" class="fm-detail-quick" data-fda="saveas">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Guardar como</span>
+      </button>
+      <button type="button" class="fm-detail-quick" data-fda="download">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Descargar</span>
+      </button>
+    </div>
+
+    <div class="fm-detail-list">
+      <button type="button" class="fm-detail-row" data-fda="save">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span>Guardar</span>
+      </button>
+      <button type="button" class="fm-detail-row" data-fda="rename">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Cambiar nombre</span>
+      </button>
+      <button type="button" class="fm-detail-row danger" data-fda="del">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span>Eliminar</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="fm-overlay" id="fm_modal">
+  <div class="fm-box" role="dialog" aria-modal="true">
+    <h3 id="fm_mtitle"></h3>
+    <p id="fm_mmsg"></p>
+    <input type="text" id="fm_minput" maxlength="80" aria-label="Nombre del proyecto">
+    <div class="fm-btns" id="fm_mbtns"></div>
+  </div>
+</div>
+<div class="fm-overlay" id="fm_busy"><div class="fm-box"><p id="fm_busytxt"></p></div></div>
+
+<script src="./app.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+          }
+          </script>
+          
+</body>
+
+</html>
